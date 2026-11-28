@@ -516,3 +516,11 @@ html[data-theme="day"] .quran :where(button,select,input,a):focus-visible{outlin
 .sadaqa .sd{font-size:14px;color:var(--txt)}
 .sadaqa .hd{font-family:"Amiri Quran",serif;font-size:14px;color:var(--gold-ink);opacity:.9}
 .sadaqa small{font-family:"Almarai",sans-serif;font-size:10.5px;color:var(--dim);margin-inline-start:4px}
+@media (max-width:640px){
+  .qmark .ayah,.qmark .ayahref{display:none}
+  .qmark .basmala{margin:0;font-size:22px}
+  .dedic{padding:16px 16px 0}
+  .dedic h1{margin:2px 0}
+  .quran{padding-top:6px;gap:12px}
+  .sadaqa{padding-top:4px}
+}
