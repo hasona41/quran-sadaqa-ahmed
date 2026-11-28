@@ -543,3 +543,8 @@ html[data-theme="day"] .quran :where(button,select,input,a):focus-visible{outlin
 }
 .memorial .ph.has{background:none;border-color:rgba(217,179,108,.5);box-shadow:0 0 0 4px rgba(217,179,108,.08)}
 .memorial .ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+
+
+/* Crop the portrait so the face is centered and fills about 60% of the circle. */
+.memorial .ph{overflow:hidden;border-radius:50%}
+.memorial .ph img{width:100%;height:100%;object-fit:cover;border-radius:50%;object-position:50% 50%;transform:translate(-12.45px,-3.2px) scale(.97)}
