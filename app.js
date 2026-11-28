@@ -11,7 +11,8 @@
   const recSel = $('#reciter'), surahSel = $('#surah');
   RECITERS.forEach((r, i) => recSel.appendChild(new Option(r.name, i)));
   SURAHS.forEach((n, i) => surahSel.appendChild(new Option(arNum(i + 1) + ' · ' + n, i + 1)));
-  surahSel.value = 36;
+  { const mi = RECITERS.findIndex(r => r.name === 'محمد صديق المنشاوي'); recSel.value = mi > -1 ? mi : 1; }
+  surahSel.value = 2;
   const qState = s => { $('#qState').textContent = s; };
   function qSrc() {
     const r = RECITERS[Number(recSel.value)] || RECITERS[0];
