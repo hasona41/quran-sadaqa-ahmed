@@ -11,8 +11,8 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
@@ -75,6 +75,11 @@
         </button>
         <div class="qmeta"><b id="qNow">اختر سورة</b><span id="qState">جاهز</span></div>
       </div>
+      <div class="qrow qseekrow">
+        <label for="qSeek">التقدم</label>
+        <input id="qSeek" type="range" min="0" max="1000" step="1" value="0" disabled aria-label="موضع التلاوة">
+        <span class="qtime" id="qTime" dir="ltr">0:00 / 0:00</span>
+      </div>
       <div class="qrow">
         <label for="qVol">الصوت</label>
         <input id="qVol" type="range" min="0" max="100" value="80">
@@ -104,12 +109,12 @@
   <div class="dc"><p>اسْتَغْفِرُوا لِأَخِيكُمْ وَسَلُوا لَهُ التَّثْبِيتَ، فَإِنَّهُ الْآنَ يُسْأَلُ</p><small>رواه أبو داود (٣٢٢١)</small></div>
 </section>
 
-<footer class="foot"><span>تم التصميم بواسطة <b>مهندس حسن التميمي</b></span></footer>
+<footer class="foot"><span class="credit">Designed by <b>Eng. Hassan El-Tamimy</b></span></footer>
 
 <audio id="qa" preload="auto"></audio>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="data.js?v=1"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 <script src="photo.js?v=2"></script>
 </body>
 </html>
