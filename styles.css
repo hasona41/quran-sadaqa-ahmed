@@ -560,3 +560,16 @@ html[data-theme="day"] .quran :where(button,select,input,a):focus-visible{outlin
 .dua .dc{border:1px solid var(--line2);border-radius:14px;padding:14px 14px 12px;margin:0 0 10px;background:rgba(255,255,255,.02)}
 .dua .dc p{font-family:"Amiri Quran",serif;font-size:18px;line-height:2;color:var(--gold);margin:0}
 .dua .dc small{display:block;margin-top:8px;font-size:12px;color:var(--dim)}
+
+/* Playback seek bar */
+.qseekrow .qtime{flex:0 0 auto;font-size:11px;color:rgba(243,227,196,.6);font-variant-numeric:tabular-nums;min-width:74px;text-align:left}
+.qseekrow input[type=range]:disabled{opacity:.5}
+html[data-theme="day"] .qseekrow .qtime{color:#6B5530}
+
+/* Footer credit: elegant script */
+.foot .credit{direction:ltr;unicode-bidi:isolate}
+.foot .credit,.foot .credit b{font-family:"Great Vibes","Aref Ruqaa",cursive;font-weight:400;letter-spacing:.4px}
+.foot .credit{font-size:20px;line-height:1.2;color:rgba(243,227,196,.7)}
+.foot .credit b{font-size:1em;color:var(--gold-ink,#e8d9a8);text-shadow:0 0 12px rgba(212,175,95,.25)}
+html[data-theme="day"] .foot .credit{color:#6B5530}
+html[data-theme="day"] .foot .credit b{color:#7a5a12;text-shadow:none}
