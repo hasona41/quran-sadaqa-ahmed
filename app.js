@@ -73,6 +73,23 @@
   surahSel.addEventListener('change', () => qLoad(!qa.paused));
   $('#qVol').addEventListener('input', e => { qa.volume = Number(e.target.value) / 100; });
   qa.volume = 0.8;
+  /* playback progress / seek bar */
+  const seek = $('#qSeek'), qTime = $('#qTime');
+  let seeking = false;
+  const fmt = t => { t = Math.max(0, Math.floor(t || 0)); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); };
+  const hasDur = () => isFinite(qa.duration) && qa.duration > 0;
+  function seekUi() {
+    seek.disabled = !hasDur();
+    if (!seeking) seek.value = hasDur() ? Math.round(qa.currentTime / qa.duration * 1000) : 0;
+    const shown = seeking && hasDur() ? seek.value / 1000 * qa.duration : qa.currentTime;
+    qTime.textContent = fmt(shown) + ' / ' + (hasDur() ? fmt(qa.duration) : '0:00');
+  }
+  ['timeupdate', 'durationchange', 'loadedmetadata', 'emptied', 'seeked'].forEach(ev => qa.addEventListener(ev, seekUi));
+  seek.addEventListener('input', () => { seeking = true; seekUi(); });
+  seek.addEventListener('change', () => {
+    if (hasDur()) { try { qa.currentTime = seek.value / 1000 * qa.duration; lastPos = qa.currentTime; } catch (e) {} }
+    seeking = false; seekUi();
+  });
   $('#qPlay').addEventListener('click', () => {
     if (!qa.src) { qLoad(true); return; }
     if (qa.paused) { qa.play().then(() => qState('بيشتغل')).catch(() => qState('مش قادر يشغّل')); }
