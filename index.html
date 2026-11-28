@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("quranmemorial.theme")||"night"}catch(e){document.documentElement.dataset.theme="night"}</script>
+<title>قرآن على روح المرحوم أحمد محمد أبو شحاته</title>
+<meta name="description" content="هذا على روح المرحوم أحمد محمد أبو شحاته وجميع أرواح المسلمين. استمع للقرآن الكريم بأصوات ١٨١ قارئ.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="#quran" aria-label="القرآن الكريم">
+    <svg viewBox="0 0 48 48" class="mark" aria-hidden="true">
+      <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".45"/>
+      <path d="M12 27c3.2-4.6 6.4-4.6 9.6 0s6.4 4.6 9.6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M14 20.5c2.8-4 5.6-4 8.4 0s5.6 4 8.4 0" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".55"/>
+    </svg>
+    <span class="brandtxt"><b>القرآن الكريم</b><i>صدقة جارية</i></span>
+  </a>
+  <div class="tools">
+    <button class="ib" id="themeBtn" type="button" title="نهار / ليل" aria-label="تبديل الثيم">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-moon"><path d="M20 14a8 8 0 1 1-9.9-9.7A7 7 0 0 0 20 14z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-sun"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <button class="ib" id="installBtn" type="button" title="ثبّت التطبيق" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 3.6-3.6M12 14 8.4 10.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 17.5v1.2A1.3 1.3 0 0 0 6.3 20h11.4a1.3 1.3 0 0 0 1.3-1.3v-1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="dedic"><p>هذا على روح المرحوم</p><h1>أحمد محمد أبو شحاته</h1><p>وجميع أرواح المسلمين</p></div>
+<div class="sadaqa">
+  <p class="sd">هذا الموقع صدقة جارية على روح أحمد، ومن استمع أو دلّ غيره عليه فله أجر الدلالة على الخير بإذن الله.</p>
+  <p class="hd">قال ﷺ: «إذا مات الإنسان انقطع عنه عمله إلا من ثلاثة: صدقة جارية، أو علم ينتفع به، أو ولد صالح يدعو له» <small>رواه مسلم</small></p>
+  <p class="hd">وقال ﷺ: «من دلّ على خير فله مثل أجر فاعله» <small>رواه مسلم</small></p>
+</div>
+
+<main>
+  <section class="quran" id="quran">
+    <div class="qmark">
+      <p class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="ayah">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</p>
+      <p class="ayahref">الرعد · ٢٨</p>
+    </div>
+    <div class="qcard">
+      <div class="qrow">
+        <label for="reciter">القارئ</label>
+        <select id="reciter"></select>
+      </div>
+      <div class="qrow">
+        <label for="surah">السورة</label>
+        <select id="surah"></select>
+      </div>
+      <div class="qplay">
+        <button class="play" id="qPlay" type="button" aria-label="تشغيل التلاوة">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-play"><path d="M8.4 6.2v11.6c0 .9 1 1.5 1.8 1L19 13a1.2 1.2 0 0 0 0-2l-8.8-5.8c-.8-.5-1.8.1-1.8 1z" fill="currentColor"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ic-pause"><rect x="7" y="5.5" width="3.4" height="13" rx="1.2" fill="currentColor"/><rect x="13.6" y="5.5" width="3.4" height="13" rx="1.2" fill="currentColor"/></svg>
+        </button>
+        <div class="qmeta"><b id="qNow">اختر سورة</b><span id="qState">جاهز</span></div>
+      </div>
+      <div class="qrow">
+        <label for="qVol">الصوت</label>
+        <input id="qVol" type="range" min="0" max="100" value="80">
+      </div>
+      <div class="qrow qsave">
+        <button class="chip" id="qSave" type="button"><b>احفظ السورة بدون نت</b></button>
+        <span class="qsavestate" id="qSaveState"></span>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<section class="memorial" id="memorial">
+  <p class="rip">اللهم ارحمه واغفر له وأسكنه فسيح جناتك</p>
+  <div class="ph" id="memPhoto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14a8 8 0 1 1-9.9-9.7A7 7 0 0 0 20 14z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
+  <b>أحمد محمد أبو شحاته</b>
+  <span>تاريخ الوفاة: ٦ نوفمبر ٢٠٢٦</span>
+</section>
+
+<footer class="foot"><span>تم التصميم بواسطة <b>مهندس حسن التميمي</b></span></footer>
+
+<audio id="qa" preload="auto"></audio>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
