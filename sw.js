@@ -1,6 +1,6 @@
 const CACHE = 'quranmemorial-v1';
 const MEDIA = 'quranmemorial-media-v1';
-const SHELL = ['./', 'index.html', 'styles.css?v=1', 'app.js?v=1', 'data.js?v=1', 'icon.svg', 'manifest.webmanifest'];
+const SHELL = ['./', 'index.html', 'styles.css?v=1', 'app.js?v=1', 'data.js?v=1', 'photo.js?v=1', 'icon.svg', 'manifest.webmanifest'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
