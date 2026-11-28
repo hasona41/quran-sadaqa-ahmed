@@ -129,6 +129,42 @@
   paintSave();
 
 
+  /* timer / share / favourite */
+  const KEYF = 'quranmemorial.fav';
+  let timerLeft = 0, timerInt = null, timerMin = 0;
+  $('#timerBtn').addEventListener('click', () => {
+    const seq = [0, 15, 30, 60];
+    timerMin = seq[(seq.indexOf(timerMin) + 1) % seq.length]; timerLeft = timerMin * 60;
+    clearInterval(timerInt);
+    const btn = $('#timerBtn');
+    if (!timerMin) { btn.classList.remove('on'); $('#timerVal').textContent = 'مؤقت'; return; }
+    btn.classList.add('on');
+    const paintT = () => { $('#timerVal').textContent = Math.floor(timerLeft / 60) + ':' + String(timerLeft % 60).padStart(2, '0'); };
+    paintT();
+    timerInt = setInterval(() => {
+      timerLeft--;
+      if (timerLeft <= 0) { clearInterval(timerInt); timerMin = 0; btn.classList.remove('on'); $('#timerVal').textContent = 'مؤقت'; qa.pause(); toast('خلص الوقت'); return; }
+      paintT();
+    }, 1000);
+  });
+  $('#shareBtn').addEventListener('click', async () => {
+    const url = location.origin + location.pathname;
+    try { if (navigator.share) { await navigator.share({ title: document.title, url }); return; } } catch (e) { return; }
+    try { await navigator.clipboard.writeText(url); toast('اتنسخ اللينك'); } catch (e) { toast(url); }
+  });
+  const favNow = () => ({ r: Number(recSel.value), s: Number(surahSel.value) });
+  const getFav = () => { try { return JSON.parse(localStorage.getItem(KEYF)); } catch (e) { return null; } };
+  const paintFav = () => { const f = getFav(), n = favNow(); $('#favBtn').classList.toggle('on', !!f && f.r === n.r && f.s === n.s); };
+  $('#favBtn').addEventListener('click', () => {
+    const f = getFav(), n = favNow();
+    if (f && f.r === n.r && f.s === n.s) { try { localStorage.removeItem(KEYF); } catch (e) {} toast('اتشالت من المفضلة'); }
+    else { try { localStorage.setItem(KEYF, JSON.stringify(n)); } catch (e) {} toast('اتحفظت في المفضلة'); }
+    paintFav();
+  });
+  { const f = getFav(); if (f && RECITERS[f.r] && f.s >= 1 && f.s <= 114) { recSel.value = f.r; surahSel.value = f.s; qLoad(false); qa.removeAttribute('src'); } }
+  recSel.addEventListener('change', paintFav); surahSel.addEventListener('change', paintFav);
+  paintFav();
+
   $('#themeBtn').addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'day' ? 'night' : 'day';
     document.documentElement.dataset.theme = next;
