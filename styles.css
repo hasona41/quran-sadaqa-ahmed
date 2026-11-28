@@ -524,3 +524,20 @@ html[data-theme="day"] .quran :where(button,select,input,a):focus-visible{outlin
   .quran{padding-top:6px;gap:12px}
   .sadaqa{padding-top:4px}
 }
+
+.dedic{padding:12px 16px 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 7px}
+.dedic p{font-size:12px}
+.dedic h1{font-size:19px;margin:0}
+.sadaqa{padding:4px 18px 0}
+.sadaqa p{margin:5px 0 0;line-height:1.7}
+.sadaqa .sd{font-size:12px}
+.sadaqa .hd{font-size:12px;opacity:.85}
+.sadaqa small{font-size:9.5px}
+@media (max-width:640px){
+  .bar .brandtxt i{display:none}
+  .tools{gap:6px}
+  .ib{width:34px;height:34px}
+  .ib:has(.ibv){padding:0 8px}
+  .ib .ibv{font-size:10.5px}
+  .qmark .basmala{font-size:19px}
+}
